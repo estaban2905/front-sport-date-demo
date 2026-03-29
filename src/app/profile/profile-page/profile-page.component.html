@@ -1,0 +1,134 @@
+<div class="profile-container">
+
+  @if (loading$ | async) {
+    <div class="loading-center">
+      <mat-spinner diameter="56" />
+    </div>
+  } @else if (profile$ | async; as profile) {
+
+    <!-- Header: avatar, nombre, deportes, acciones -->
+    <app-profile-header [profile]="profile" />
+
+    <!-- Estadísticas -->
+    @if (stats$ | async; as stats) {
+      <app-stats-card [stats]="stats" />
+    }
+
+    <!-- Insignias -->
+    <app-badges-grid [badges]="(badges$ | async) ?? []" />
+
+    <!-- Ranking -->
+    @if (rank$ | async; as rank) {
+      <div class="rank-card">
+        <mat-icon>leaderboard</mat-icon>
+        <div class="rank-info">
+          <h3>Posición en Ranking</h3>
+          <div class="rank-number">#{{ rank.rank }}</div>
+          <p>de {{ rank.totalPlayers }} usuarios</p>
+        </div>
+      </div>
+    } @else {
+      <div class="rank-card">
+        <mat-icon>leaderboard</mat-icon>
+        <div class="rank-info">
+          <h3>Posición en Ranking</h3>
+          <p class="no-activity">Aún no se ha calculado tu ranking.</p>
+        </div>
+      </div>
+    }
+
+    <!-- Actividad Semanal -->
+    @if (weeklyActivity$ | async; as activity) {
+      <div class="activity-card">
+        <h3>Actividad Semanal</h3>
+
+        @if (activity.length === 0) {
+          <p class="no-activity">Aún no hay actividad esta semana.</p>
+        } @else {
+          <div class="activity-chart">
+            @for (day of activity; track day.day) {
+              <div class="activity-bar" [style.height.%]="(day.count / 10) * 100">
+                <span class="count">{{ day.count }}</span>
+              </div>
+            }
+          </div>
+          <div class="activity-labels">
+            <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="activity-card">
+        <h3>Actividad Semanal</h3>
+        <p class="no-activity">No hay datos de actividad disponibles.</p>
+      </div>
+    }
+
+    <!-- Actividad Reciente -->
+    @if (recentActivity$ | async; as activities) {
+      <div class="recent-activity-card">
+        <h3>Actividad Reciente</h3>
+        @if (activities.length === 0) {
+          <p class="no-activity">No hay actividad reciente</p>
+        } @else {
+          <div class="activity-list">
+            @for (activity of activities; track activity.id) {
+              <div class="activity-item">
+                <mat-icon>{{ activity.type === 'match' ? 'sports_soccer' : 'event' }}</mat-icon>
+                <div class="activity-details">
+                  <h4>{{ activity.title }}</h4>
+                  <p>{{ activity.date | date:'short' }} • {{ activity.status }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Preferencias de Notificación -->
+    @if (notificationPreferences$ | async; as prefs) {
+      <div class="preferences-card">
+        <h3>Preferencias de Notificación</h3>
+        <div class="preferences-grid">
+          <div class="preference-item">
+            <mat-icon>email</mat-icon>
+            <span>Email</span>
+            <mat-slide-toggle [checked]="prefs.emailNotifications" disabled></mat-slide-toggle>
+          </div>
+          <div class="preference-item">
+            <mat-icon>notifications</mat-icon>
+            <span>Push</span>
+            <mat-slide-toggle [checked]="prefs.pushNotifications" disabled></mat-slide-toggle>
+          </div>
+          <div class="preference-item">
+            <mat-icon>schedule</mat-icon>
+            <span>Recordatorios</span>
+            <mat-slide-toggle [checked]="prefs.eventReminders" disabled></mat-slide-toggle>
+          </div>
+          <div class="preference-item">
+            <mat-icon>message</mat-icon>
+            <span>Mensajes</span>
+            <mat-slide-toggle [checked]="prefs.newMessages" disabled></mat-slide-toggle>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="preferences-card">
+        <h3>Preferencias de Notificación</h3>
+        <p class="no-activity">No hay preferencias cargadas.</p>
+      </div>
+    }
+
+  } @else {
+    <div class="empty-profile">
+      <mat-icon>person_off</mat-icon>
+      <p>No se pudo cargar el perfil.</p>
+      <button mat-raised-button color="primary" (click)="ngOnInit()">
+        <mat-icon>refresh</mat-icon>
+        Reintentar
+      </button>
+    </div>
+  }
+
+</div>

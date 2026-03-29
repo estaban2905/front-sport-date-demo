@@ -1,0 +1,129 @@
+// =========================================================
+// SportDate — Badges Grid
+// =========================================================
+
+.badges-section {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 16px;
+  color: var(--sd-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+
+  mat-icon {
+    color: var(--sd-orange);
+    font-size: 20px;
+    height: 20px;
+    width: 20px;
+  }
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 12px;
+}
+
+.badge-card {
+  text-align: center;
+  cursor: default;
+  border-radius: var(--sd-radius-md) !important;
+  border: 1px solid var(--sd-border) !important;
+  box-shadow: var(--sd-shadow-xs) !important;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sd-shadow-md) !important;
+  }
+
+  mat-card-content {
+    padding: 16px 8px !important;
+  }
+}
+
+.badge-icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  position: relative;
+  overflow: hidden;
+
+  // Shine effect
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: rgba(255,255,255,0.2);
+    border-radius: 16px 16px 0 0;
+  }
+
+  mat-icon {
+    font-size: 1.75rem;
+    height: 1.75rem;
+    width: 1.75rem;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.badge-name {
+  font-size: 0.79rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+  line-height: 1.3;
+  color: var(--sd-navy);
+}
+
+.badge-date {
+  font-size: 0.7rem;
+  color: var(--sd-text-light);
+  font-weight: 500;
+}
+
+// ─── Empty state ──────────────────────────────────────────────────────────────
+.empty-state {
+  border-radius: var(--sd-radius-md) !important;
+  border: 2px dashed var(--sd-border) !important;
+  box-shadow: none !important;
+
+  mat-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 32px !important;
+    color: var(--sd-text-light);
+    gap: 8px;
+  }
+
+  .empty-icon {
+    font-size: 3rem;
+    height: 3rem;
+    width: 3rem;
+    opacity: 0.4;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--sd-text-light);
+    text-align: center;
+  }
+}

@@ -1,0 +1,102 @@
+<div class="availability-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>schedule</mat-icon>
+        Disponibilidad semanal
+      </mat-card-title>
+      <mat-card-subtitle>
+        Activa los días y ajusta el horario en que puedes jugar
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-divider />
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div formArrayName="days" class="days-list">
+
+          @for (day of daysArray.controls; track $index) {
+            <div class="day-row" [formGroupName]="$index">
+
+              <!-- Toggle activo -->
+              <mat-slide-toggle
+                formControlName="active"
+                color="primary"
+                (change)="onToggleDay($index)"
+                class="day-toggle"
+              >
+                <span class="day-label">{{ day.get('dayLabel')?.value }}</span>
+              </mat-slide-toggle>
+
+              <!-- Time pickers (sólo visibles cuando el día está activo) -->
+              @if (day.get('active')?.value) {
+                <div class="time-pickers">
+                  <mat-form-field appearance="outline" class="time-field">
+                    <mat-label>Desde</mat-label>
+                    <input
+                      matInput
+                      type="time"
+                      formControlName="timeFrom"
+                      [matTooltip]="'Hora de inicio'"
+                    />
+                    <mat-icon matSuffix>schedule</mat-icon>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="time-field">
+                    <mat-label>Hasta</mat-label>
+                    <input
+                      matInput
+                      type="time"
+                      formControlName="timeTo"
+                      [matTooltip]="'Hora de fin'"
+                    />
+                    <mat-icon matSuffix>schedule</mat-icon>
+                  </mat-form-field>
+
+                  @if (dayGroup($index).hasError('invalidRange')) {
+                    <span class="range-error">
+                      <mat-icon>warning</mat-icon>
+                      La hora de fin debe ser posterior a la de inicio
+                    </span>
+                  }
+                </div>
+              }
+
+            </div>
+            @if (!$last) {
+              <mat-divider />
+            }
+          }
+
+        </div>
+
+        <!-- Error global -->
+        @if (error$ | async; as err) {
+          <p class="error-msg">
+            <mat-icon>error</mat-icon>
+            {{ err }}
+          </p>
+        }
+
+        <!-- Acciones -->
+        <div class="form-actions">
+          <button mat-button type="button" (click)="onCancel()">Cancelar</button>
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="saving$ | async"
+          >
+            @if (saving$ | async) {
+              <mat-spinner diameter="20" />
+            } @else {
+              <ng-container><mat-icon>save</mat-icon> Guardar disponibilidad</ng-container>
+            }
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

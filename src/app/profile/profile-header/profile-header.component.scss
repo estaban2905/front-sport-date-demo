@@ -1,0 +1,207 @@
+// =========================================================
+// SportDate — Profile Header
+// =========================================================
+
+.profile-header {
+  margin-bottom: 24px;
+  border-radius: var(--sd-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--sd-shadow-md);
+  background: var(--sd-surface);
+  border: 1px solid var(--sd-border);
+  position: relative;
+}
+
+.settings-corner {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+
+  button {
+    color: rgba(255, 255, 255, 0.85);
+
+    &:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.15);
+    }
+  }
+}
+
+// ─── Cover banner ─────────────────────────────────────────────────────────────
+.profile-cover {
+  height: 120px;
+  background: var(--sd-gradient-hero);
+  position: relative;
+  overflow: hidden;
+
+  // Sport ring decorations
+  &::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 28px solid rgba(255, 255, 255, 0.12);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: 10%;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 20px solid rgba(255,255,255,0.06);
+  }
+
+  .cover-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,0.20) 0%, transparent 60%);
+  }
+}
+
+// ─── Body ─────────────────────────────────────────────────────────────────────
+.header-body {
+  padding: 0 24px 24px;
+}
+
+// ─── Layout ───────────────────────────────────────────────────────────────────
+.header-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-top: -48px; // pull avatar up over the cover
+}
+
+// ─── Avatar ───────────────────────────────────────────────────────────────────
+.avatar-wrapper {
+  flex-shrink: 0;
+  position: relative;
+}
+
+.avatar-img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--sd-surface);
+  box-shadow: var(--sd-shadow-md);
+}
+
+.avatar-placeholder {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--sd-gradient-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid var(--sd-surface);
+  box-shadow: var(--sd-shadow-md);
+
+  span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+}
+
+.online-dot {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 14px;
+  height: 14px;
+  background: var(--sd-green);
+  border-radius: 50%;
+  border: 2px solid var(--sd-surface);
+}
+
+// ─── Info ─────────────────────────────────────────────────────────────────────
+.header-info {
+  flex: 1;
+  min-width: 200px;
+  padding-top: 52px; // align with avatar after the negative margin
+}
+
+.display-name {
+  margin: 0 0 4px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--sd-text);
+  letter-spacing: -0.4px;
+}
+
+.location {
+  margin: 0 0 8px;
+  color: var(--sd-text-mid);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.88rem;
+
+  mat-icon {
+    font-size: 16px;
+    height: 16px;
+    width: 16px;
+    color: var(--sd-orange);
+  }
+}
+
+.bio {
+  margin: 0 0 14px;
+  color: var(--sd-text-mid);
+  line-height: 1.6;
+  font-size: 0.92rem;
+}
+
+.sports-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sport-chip {
+  cursor: default;
+  background: rgba(255,255,255,0.08) !important;
+  color: var(--sd-text-mid) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  border-radius: 20px !important;
+  height: 28px !important;
+}
+
+// ─── Actions ──────────────────────────────────────────────────────────────────
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: flex-start;
+  flex-shrink: 0;
+  padding-top: 52px;
+
+  button {
+    min-width: 120px;
+    height: 40px;
+    border-radius: var(--sd-radius-sm) !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+  }
+}
+
+.sport-emoji-chip {
+  font-size: 16px;
+  line-height: 1;
+}

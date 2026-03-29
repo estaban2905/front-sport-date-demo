@@ -1,0 +1,104 @@
+// =========================================================
+// SportDate — Profile Edit (datos personales)
+// =========================================================
+
+.edit-container {
+  max-width: 560px;
+  margin: 32px auto;
+  padding: 0 16px 48px;
+}
+
+mat-card {
+  border-radius: var(--sd-radius-lg) !important;
+  box-shadow: var(--sd-shadow-md) !important;
+  border: 1px solid var(--sd-border) !important;
+  overflow: hidden;
+  background: var(--sd-surface) !important;
+
+  &::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: var(--sd-gradient-brand);
+  }
+}
+
+mat-card-header {
+  padding: 20px 20px 0 !important;
+
+  mat-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    color: var(--sd-text) !important;
+
+    mat-icon { color: var(--sd-coral); }
+  }
+
+  mat-card-subtitle {
+    color: var(--sd-text-mid) !important;
+    font-size: 0.875rem !important;
+    margin-top: 4px !important;
+  }
+}
+
+mat-card-content {
+  padding: 20px 20px 16px !important;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.full-width { width: 100%; }
+
+.clear-avatar {
+  margin-top: -8px;
+  margin-bottom: 4px;
+}
+
+// ─── Error global ─────────────────────────────────────────────────────────────
+
+.error-msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sd-error);
+  font-size: 0.875rem;
+  font-weight: 500;
+
+  mat-icon { font-size: 1.1rem; height: 1.1rem; width: 1.1rem; flex-shrink: 0; }
+}
+
+// ─── Acciones ─────────────────────────────────────────────────────────────────
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--sd-divider);
+
+  button[mat-raised-button] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 160px;
+    height: 44px;
+    justify-content: center;
+    font-weight: 600 !important;
+    border-radius: var(--sd-radius-sm) !important;
+  }
+
+  button[mat-button] {
+    height: 44px;
+    color: var(--sd-text-mid);
+    border-radius: var(--sd-radius-sm) !important;
+  }
+}

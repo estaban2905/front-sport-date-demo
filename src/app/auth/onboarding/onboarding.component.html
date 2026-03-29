@@ -1,0 +1,271 @@
+<div class="onboarding-page">
+  <div class="onboarding-container">
+    <div class="onboarding-header">
+      <h1>Completa tu perfil</h1>
+      <p>Cuatro pasos para encontrar tu equipo ideal</p>
+    </div>
+
+    @if (error$ | async; as error) {
+      <div class="error-banner" role="alert">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ error }}</span>
+      </div>
+    }
+
+    <mat-stepper [linear]="true" orientation="horizontal" #stepper>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- PASO 1: Selección de deportes                          -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <mat-step [stepControl]="sportsForm" label="Deportes">
+        <form [formGroup]="sportsForm">
+          <h2 class="step-title">¿Qué deportes practicas?</h2>
+          <p class="step-subtitle">Selecciona al menos uno</p>
+
+          @if (sportsLoading) {
+            <div class="sports-loading">
+              <mat-spinner diameter="40" />
+            </div>
+          } @else if (sportsLoadError) {
+            <p class="field-error">No se pudieron cargar los deportes. Recarga la página.</p>
+          } @else {
+            <div class="sports-grid" formArrayName="sports">
+              @for (sport of sports; track sport.id; let i = $index) {
+                <div
+                  class="sport-card"
+                  [class.selected]="sportsArray.at(i).value"
+                  (click)="sportsArray.at(i).setValue(!sportsArray.at(i).value)"
+                  (keydown.enter)="sportsArray.at(i).setValue(!sportsArray.at(i).value)"
+                  role="checkbox"
+                  [attr.aria-checked]="sportsArray.at(i).value"
+                  tabindex="0"
+                >
+                  <mat-icon class="sport-emoji">{{ sport.icon }}</mat-icon>
+                  <span>{{ sport.name }}</span>
+                  @if (sportsArray.at(i).value) {
+                    <mat-icon class="check">check_circle</mat-icon>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          @if (sportsArray.hasError('noneSelected') && sportsArray.touched) {
+            <p class="field-error">Selecciona al menos un deporte</p>
+          }
+
+          <div class="step-actions">
+            <button
+              mat-raised-button
+              color="primary"
+              matStepperNext
+              [disabled]="sportsLoading || sportsForm.invalid"
+              (click)="onStep1Next()"
+            >
+              Siguiente <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </form>
+      </mat-step>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- PASO 2: Nivel por deporte (dinámico)                   -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <mat-step [stepControl]="skillForm" label="Nivel">
+        <form [formGroup]="skillForm">
+          <h2 class="step-title">¿Cuál es tu nivel?</h2>
+          <p class="step-subtitle">Indica tu nivel en cada deporte seleccionado</p>
+
+          <div formArrayName="skills">
+            @for (skillGroup of skillsArray.controls; track $index) {
+              <div [formGroupName]="$index" class="skill-row">
+                <div class="skill-sport-name">
+                  <mat-icon>sports</mat-icon>
+                  {{ skillGroup.get('sportName')?.value }}
+                </div>
+                <mat-form-field appearance="outline" class="skill-select">
+                  <mat-label>Nivel</mat-label>
+                  <mat-select formControlName="level">
+                    @for (level of skillLevels; track level.value) {
+                      <mat-option [value]="level.value">{{ level.label }}</mat-option>
+                    }
+                  </mat-select>
+                  @if (skillGroup.get('level')?.hasError('required') && skillGroup.get('level')?.touched) {
+                    <mat-error>Elige un nivel</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+            }
+          </div>
+
+          <div class="step-actions">
+            <button mat-stroked-button matStepperPrevious>
+              <mat-icon>arrow_back</mat-icon> Anterior
+            </button>
+            <button mat-raised-button color="primary" matStepperNext [disabled]="skillForm.invalid">
+              Siguiente <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </form>
+      </mat-step>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- PASO 3: Ubicación y datos personales                   -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <mat-step [stepControl]="locationForm" label="Ubicación">
+        <form [formGroup]="locationForm">
+          <h2 class="step-title">¿Dónde juegas?</h2>
+          <p class="step-subtitle">Úsalo para encontrar partidos cerca de ti</p>
+
+          <!-- Ciudad -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Ciudad</mat-label>
+            <input matInput formControlName="city" placeholder="Ej: Madrid" />
+            @if (geoLoading) {
+              <mat-spinner matSuffix diameter="20" />
+            } @else {
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                (click)="detectCity()"
+                matTooltip="Detectar mi ubicación"
+              >
+                <mat-icon>my_location</mat-icon>
+              </button>
+            }
+            <mat-icon matSuffix>location_city</mat-icon>
+            @if (locationForm.get('city')?.hasError('required') && locationForm.get('city')?.touched) {
+              <mat-error>La ciudad es obligatoria</mat-error>
+            } @else if (locationForm.get('city')?.hasError('minlength') && locationForm.get('city')?.touched) {
+              <mat-error>Mínimo 2 caracteres</mat-error>
+            }
+          </mat-form-field>
+
+          @if (geoError) {
+            <p class="field-error">
+              <mat-icon>location_off</mat-icon> {{ geoError }}
+            </p>
+          }
+
+          <!-- Radio de búsqueda -->
+          <div class="radius-field">
+            <span class="radius-label">
+              Radio de búsqueda: <strong>{{ locationForm.get('searchRadius')?.value }} km</strong>
+            </span>
+            <mat-slider min="5" max="50" step="5" discrete class="full-width">
+              <input matSliderThumb formControlName="searchRadius" />
+            </mat-slider>
+          </div>
+
+          <!-- Fecha de nacimiento -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Fecha de nacimiento</mat-label>
+            <input matInput type="date" formControlName="birthdate" />
+            <mat-icon matSuffix>cake</mat-icon>
+            @if (locationForm.get('birthdate')?.hasError('required') && locationForm.get('birthdate')?.touched) {
+              <mat-error>La fecha de nacimiento es obligatoria</mat-error>
+            }
+          </mat-form-field>
+
+          <div class="step-actions">
+            <button mat-stroked-button matStepperPrevious>
+              <mat-icon>arrow_back</mat-icon> Anterior
+            </button>
+            <button mat-raised-button color="primary" matStepperNext [disabled]="locationForm.invalid">
+              Siguiente <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </form>
+      </mat-step>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- PASO 4: Disponibilidad                                 -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <mat-step [stepControl]="availabilityForm" label="Horarios">
+        <form [formGroup]="availabilityForm">
+          <h2 class="step-title">¿Cuándo puedes jugar?</h2>
+          <p class="step-subtitle">Añade tus franjas horarias o marca horario libre</p>
+
+          <!-- Toggle horario libre -->
+          <div class="free-schedule-toggle">
+            <mat-slide-toggle formControlName="freeSchedule" color="primary">
+              <span class="toggle-label">
+                <mat-icon>all_inclusive</mat-icon>
+                Horario libre — disponible en cualquier momento
+              </span>
+            </mat-slide-toggle>
+          </div>
+
+          @if (!isFreeSchedule) {
+            <div formArrayName="slots">
+              @for (slot of slotsArray.controls; track $index) {
+                <div [formGroupName]="$index" class="slot-row">
+                  <mat-form-field appearance="outline" class="slot-day">
+                    <mat-label>Día</mat-label>
+                    <mat-select formControlName="dayOfWeek">
+                      @for (day of days; track day.value) {
+                        <mat-option [value]="day.value">{{ day.label }}</mat-option>
+                      }
+                    </mat-select>
+                    @if (slot.get('dayOfWeek')?.hasError('required') && slot.get('dayOfWeek')?.touched) {
+                      <mat-error>Selecciona un día</mat-error>
+                    }
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="slot-time">
+                    <mat-label>Desde</mat-label>
+                    <input matInput type="time" formControlName="timeFrom" />
+                    @if (slot.get('timeFrom')?.hasError('required') && slot.get('timeFrom')?.touched) {
+                      <mat-error>Requerido</mat-error>
+                    }
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="slot-time">
+                    <mat-label>Hasta</mat-label>
+                    <input matInput type="time" formControlName="timeTo" />
+                    @if (slot.get('timeTo')?.hasError('required') && slot.get('timeTo')?.touched) {
+                      <mat-error>Requerido</mat-error>
+                    }
+                  </mat-form-field>
+
+                  <button mat-icon-button color="warn" type="button" (click)="removeSlot($index)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              }
+            </div>
+
+            <button mat-stroked-button color="primary" type="button" (click)="addAvailabilitySlot()" class="add-slot-btn">
+              <mat-icon>add</mat-icon> Añadir franja horaria
+            </button>
+
+            @if (slotsArray.length === 0) {
+              <p class="field-error">Añade al menos una franja horaria o activa horario libre</p>
+            }
+          }
+
+          <div class="step-actions">
+            <button mat-stroked-button matStepperPrevious>
+              <mat-icon>arrow_back</mat-icon> Anterior
+            </button>
+            <button
+              mat-raised-button
+              color="primary"
+              type="button"
+              [disabled]="(loading$ | async) || availabilityForm.invalid || (!isFreeSchedule && slotsArray.length === 0)"
+              (click)="onSubmit()"
+            >
+              @if (loading$ | async) {
+                <mat-spinner diameter="20" />
+              } @else {
+                <ng-container><mat-icon>check</mat-icon> ¡Listo!</ng-container>
+              }
+            </button>
+          </div>
+        </form>
+      </mat-step>
+
+    </mat-stepper>
+  </div>
+</div>

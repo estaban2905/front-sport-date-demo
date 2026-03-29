@@ -1,0 +1,20 @@
+<div class="stats-section">
+  <h2 class="section-title">
+    <mat-icon>bar_chart</mat-icon>
+    Estadísticas
+  </h2>
+
+  <div class="stats-grid">
+    @for (item of items; track item.label) {
+      <mat-card class="stat-card" [matTooltip]="item.tooltip" matTooltipPosition="above">
+        <mat-card-content>
+          <div class="stat-icon-wrapper" [style.background]="item.color + '1a'">
+            <mat-icon class="stat-icon" [style.color]="item.color">{{ item.icon }}</mat-icon>
+          </div>
+          <div class="stat-value">{{ item.value }}</div>
+          <div class="stat-label">{{ item.label }}</div>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+</div>

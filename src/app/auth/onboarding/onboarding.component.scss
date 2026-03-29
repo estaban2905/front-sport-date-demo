@@ -1,0 +1,344 @@
+// =========================================================
+// SportDate — Onboarding
+// =========================================================
+
+.onboarding-page {
+  min-height: 100vh;
+  background: var(--sd-gradient-dark);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 16px 48px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    border: 70px solid var(--sd-coral-tint);
+    pointer-events: none;
+  }
+}
+
+// ─── Container ────────────────────────────────────────────────────────────────
+.onboarding-container {
+  width: 100%;
+  max-width: 700px;
+  background: var(--sd-surface);
+  border-radius: var(--sd-radius-xl);
+  padding: 40px 36px;
+  box-shadow: var(--sd-shadow-xl);
+  border: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+}
+
+// ─── Header ───────────────────────────────────────────────────────────────────
+.onboarding-header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--sd-divider);
+
+  .brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: var(--sd-gradient-brand);
+    border-radius: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 20px var(--sd-orange-glow);
+
+    mat-icon {
+      font-size: 28px;
+      height: 28px;
+      width: 28px;
+      color: #fff;
+    }
+  }
+
+  h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--sd-navy);
+    margin: 0 0 6px;
+    letter-spacing: -0.4px;
+  }
+
+  p {
+    color: var(--sd-text-mid);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+// ─── Error banner ─────────────────────────────────────────────────────────────
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--sd-error-bg);
+  color: var(--sd-error);
+  border-radius: var(--sd-radius-sm);
+  padding: 11px 14px;
+  margin-bottom: 24px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  border-left: 3px solid var(--sd-error);
+
+  mat-icon { font-size: 18px; height: 18px; width: 18px; flex-shrink: 0; }
+}
+
+// ─── Step titles ──────────────────────────────────────────────────────────────
+.step-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--sd-navy);
+  margin: 24px 0 4px;
+}
+
+.step-subtitle {
+  color: var(--sd-text-mid);
+  margin: 0 0 22px;
+  font-size: 0.9rem;
+}
+
+.full-width { width: 100%; margin-bottom: 8px; }
+
+.field-error {
+  color: var(--sd-error);
+  font-size: 0.8rem;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+// ─── Step actions ─────────────────────────────────────────────────────────────
+.step-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--sd-divider);
+
+  button[mat-raised-button] {
+    height: 44px;
+    font-weight: 600;
+    padding: 0 24px;
+    min-width: 140px;
+    border-radius: var(--sd-radius-sm) !important;
+  }
+
+  button[mat-stroked-button] {
+    height: 44px;
+    border-radius: var(--sd-radius-sm) !important;
+    color: var(--sd-text-mid);
+    border-color: var(--sd-border);
+  }
+}
+
+// ─── Paso 1: Grid de deportes ─────────────────────────────────────────────────
+.sports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sport-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 8px;
+  border: 2px solid var(--sd-border);
+  border-radius: var(--sd-radius-md);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  background: var(--sd-surface);
+
+  .sport-emoji {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+  }
+
+  span {
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--sd-text-mid);
+    transition: color 0.2s;
+  }
+
+  .check {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    font-size: 16px;
+    height: 16px;
+    width: 16px;
+    color: var(--sd-orange);
+    filter: drop-shadow(0 1px 2px var(--sd-orange-glow));
+  }
+
+  &.selected {
+    border-color: var(--sd-orange);
+    background: linear-gradient(135deg, var(--sd-coral-tint) 0%, rgba(242,107,91,0.03) 100%);
+    box-shadow: 0 0 0 4px var(--sd-coral-glow);
+
+    mat-icon:first-child { color: var(--sd-orange); }
+    span { color: var(--sd-navy); font-weight: 700; }
+  }
+
+  &:hover:not(.selected) {
+    border-color: var(--sd-navy-mid);
+    background: var(--sd-bg);
+    transform: translateY(-2px);
+    box-shadow: var(--sd-shadow-sm);
+  }
+
+  &:focus {
+    outline: 2px solid var(--sd-orange);
+    outline-offset: 2px;
+  }
+}
+
+// ─── Paso 2: Fila de nivel ────────────────────────────────────────────────────
+.skill-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  background: var(--sd-bg);
+  border-radius: var(--sd-radius-sm);
+  border: 1px solid var(--sd-border);
+
+  .skill-sport-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--sd-text);
+
+    mat-icon { color: var(--sd-orange); font-size: 20px; height: 20px; width: 20px; }
+  }
+
+  .skill-select { flex: 1; }
+}
+
+// ─── Paso 3: Radio de búsqueda ────────────────────────────────────────────────
+.radius-field {
+  margin-bottom: 16px;
+
+  .radius-label {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--sd-text-mid);
+    margin-bottom: 4px;
+
+    strong {
+      color: var(--sd-orange);
+    }
+  }
+}
+
+// ─── Paso 4: Toggle horario libre ────────────────────────────────────────────
+.free-schedule-toggle {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  background: var(--sd-bg);
+  border: 1px solid var(--sd-border);
+  border-radius: var(--sd-radius-sm);
+  transition: border-color 0.2s, background 0.2s;
+
+  &:has(mat-slide-toggle.mat-mdc-slide-toggle-checked) {
+    border-color: var(--sd-orange);
+    background: linear-gradient(135deg, var(--sd-coral-tint) 0%, rgba(242,107,91,0.03) 100%);
+  }
+
+  .toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--sd-text);
+
+    mat-icon {
+      font-size: 18px;
+      height: 18px;
+      width: 18px;
+      color: var(--sd-orange);
+    }
+  }
+}
+
+// ─── Paso 4: Franja horaria ───────────────────────────────────────────────────
+.slot-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--sd-bg);
+  border-radius: var(--sd-radius-sm);
+  border: 1px solid var(--sd-border);
+
+  .slot-day  { flex: 2; min-width: 130px; }
+  .slot-time { flex: 1; min-width: 100px; }
+}
+
+.add-slot-btn {
+  margin-top: 8px;
+  color: var(--sd-orange) !important;
+  border-color: var(--sd-orange) !important;
+  border-radius: var(--sd-radius-sm) !important;
+}
+
+// ─── Stepper overrides ────────────────────────────────────────────────────────
+::ng-deep .mat-stepper-horizontal-line {
+  border-top-color: var(--sd-divider) !important;
+}
+
+::ng-deep .mat-step-header {
+  border-radius: var(--sd-radius-sm) !important;
+
+  .mat-step-icon-selected,
+  .mat-step-icon-state-done {
+    background: var(--sd-orange) !important;
+    box-shadow: 0 2px 8px var(--sd-orange-glow) !important;
+  }
+
+  .mat-step-label-selected {
+    color: var(--sd-navy) !important;
+    font-weight: 600 !important;
+  }
+}
+
+
+.sports-loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}

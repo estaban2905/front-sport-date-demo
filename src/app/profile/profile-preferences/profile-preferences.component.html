@@ -1,0 +1,260 @@
+<div class="prefs-wrapper">
+
+  <!-- ═══ PAGE HEADER ═════════════════════════════════════════════════════════ -->
+  <header class="page-header">
+    <button mat-icon-button class="back-btn" (click)="onCancel()" matTooltip="Volver al perfil">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="header-text">
+      <h1 class="header-title">Mis preferencias</h1>
+      <p class="header-sub">Configura tu ubicación, deportes y disponibilidad</p>
+    </div>
+  </header>
+
+  <div class="prefs-container">
+
+    <!-- ═══ SECCIÓN 1: Ubicación ═════════════════════════════════════════════ -->
+    <mat-card class="section-card location-card">
+      <mat-card-header>
+        <div class="card-icon-wrap location-icon-wrap">
+          <mat-icon>radar</mat-icon>
+        </div>
+        <div class="card-header-text">
+          <mat-card-title>Búsqueda y ubicación</mat-card-title>
+          <mat-card-subtitle>Ciudad y radio para encontrar partidos cerca de ti</mat-card-subtitle>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="locationForm" novalidate>
+
+          <div class="city-row">
+            <mat-form-field appearance="outline" class="city-field">
+              <mat-label>Ciudad</mat-label>
+              <input matInput formControlName="city" placeholder="Madrid" />
+              <mat-icon matSuffix>location_on</mat-icon>
+              @if (locationForm.get('city')?.hasError('required') && locationForm.get('city')?.touched) {
+                <mat-error>La ciudad es obligatoria</mat-error>
+              }
+            </mat-form-field>
+            <button mat-stroked-button type="button" class="geo-btn" [disabled]="geoLoading"
+              (click)="detectLocation()" matTooltip="Detectar mi ubicación automáticamente">
+              @if (geoLoading) {
+                <mat-spinner diameter="18" />
+              } @else {
+                <mat-icon>my_location</mat-icon>
+              }
+            </button>
+          </div>
+
+          @if (geoError) {
+            <div class="status-chip error-chip">
+              <mat-icon>location_off</mat-icon>
+              <span>{{ geoError }}</span>
+            </div>
+          }
+          @if (locationForm.get('lat')?.value) {
+            <div class="status-chip success-chip">
+              <mat-icon>gps_fixed</mat-icon>
+              <span>GPS activo · {{ locationForm.get('lat')?.value | number:'1.4-4' }}, {{ locationForm.get('lng')?.value | number:'1.4-4' }}</span>
+            </div>
+          }
+
+          <div class="slider-section">
+            <div class="slider-label-row">
+              <span class="slider-label-text">
+                <mat-icon>radar</mat-icon>
+                Radio de búsqueda
+              </span>
+              <span class="slider-value">{{ formatRadius(locationForm.get('searchRadius')?.value ?? 10) }}</span>
+            </div>
+            <mat-slider min="1" max="100" step="1" class="full-width" discrete>
+              <input matSliderThumb formControlName="searchRadius" />
+            </mat-slider>
+            <div class="slider-range-labels">
+              <span>1 km</span>
+              <span>100 km</span>
+            </div>
+          </div>
+
+          <div class="section-actions">
+            <button mat-flat-button color="primary" type="button" class="save-btn"
+              (click)="saveLocation()" [disabled]="(saving$ | async) || locationForm.invalid">
+              @if (saving$ | async) {
+                <mat-spinner diameter="20" />
+                <span>Guardando…</span>
+              } @else {
+                <ng-container><mat-icon>save</mat-icon> Guardar ubicación</ng-container>
+              }
+            </button>
+          </div>
+
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- ═══ SECCIÓN 2: Deportes ══════════════════════════════════════════════ -->
+    <mat-card class="section-card sports-card">
+      <mat-card-header>
+        <div class="card-icon-wrap sports-icon-wrap">
+          <mat-icon>sports</mat-icon>
+        </div>
+        <div class="card-header-text">
+          <mat-card-title>Mis deportes</mat-card-title>
+          <mat-card-subtitle>Selecciona los deportes que practicas y tu nivel</mat-card-subtitle>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+
+        @if (sportsLoading) {
+          <div class="loading-state">
+            <mat-spinner diameter="36" />
+            <p>Cargando deportes…</p>
+          </div>
+        } @else if (sportsLoadError) {
+          <div class="status-chip error-chip">
+            <mat-icon>error</mat-icon>
+            <span>No se pudieron cargar los deportes.</span>
+          </div>
+        } @else {
+
+          <p class="section-hint">
+            <mat-icon>touch_app</mat-icon>
+            Toca para seleccionar
+          </p>
+
+          <div class="sports-grid" [formGroup]="selectionForm">
+            <ng-container formArrayName="sports">
+              @for (sport of allSports; track sport.id; let i = $index) {
+                <div class="sport-card" [class.selected]="selectionArray.at(i).value"
+                  (click)="selectionArray.at(i).setValue(!selectionArray.at(i).value); onToggleSport()">
+                  <span class="sport-icon">{{ sport.icon ?? '🏅' }}</span>
+                  <span class="sport-name">{{ sport.name }}</span>
+                  <mat-icon class="check-icon">
+                    {{ selectionArray.at(i).value ? 'check_circle' : 'radio_button_unchecked' }}
+                  </mat-icon>
+                </div>
+              }
+            </ng-container>
+          </div>
+
+          @if (hasSelection) {
+            <mat-divider class="inner-divider" />
+            <p class="section-hint">
+              <mat-icon>military_tech</mat-icon>
+              Nivel por deporte
+            </p>
+
+            <div class="skills-list" [formGroup]="skillForm">
+              <ng-container formArrayName="skills">
+                @for (skillGroup of skillsArray.controls; track $index) {
+                  <div class="skill-row" [formGroupName]="$index">
+                    <div class="skill-sport">
+                      <span class="sport-icon-sm">{{ skillGroup.get('icon')?.value }}</span>
+                      <span class="skill-sport-name">{{ skillGroup.get('sportName')?.value }}</span>
+                    </div>
+                    <mat-form-field appearance="outline" class="skill-select">
+                      <mat-label>Nivel</mat-label>
+                      <mat-select formControlName="level">
+                        @for (lvl of skillLevels; track lvl.value) {
+                          <mat-option [value]="lvl.value">{{ lvl.label }}</mat-option>
+                        }
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                }
+              </ng-container>
+            </div>
+          } @else {
+            <div class="empty-hint">
+              <mat-icon>sports_handball</mat-icon>
+              <span>Selecciona al menos un deporte para configurar tu nivel</span>
+            </div>
+          }
+
+          <div class="section-actions">
+            <button mat-flat-button color="primary" type="button" class="save-btn"
+              (click)="saveSports()" [disabled]="(saving$ | async) || !hasSelection">
+              @if (saving$ | async) {
+                <mat-spinner diameter="20" />
+                <span>Guardando…</span>
+              } @else {
+                <ng-container><mat-icon>save</mat-icon> Guardar deportes</ng-container>
+              }
+            </button>
+          </div>
+        }
+
+      </mat-card-content>
+    </mat-card>
+
+    <!-- ═══ SECCIÓN 3: Disponibilidad ════════════════════════════════════════ -->
+    <mat-card class="section-card avail-card">
+      <mat-card-header>
+        <div class="card-icon-wrap avail-icon-wrap">
+          <mat-icon>calendar_month</mat-icon>
+        </div>
+        <div class="card-header-text">
+          <mat-card-title>Disponibilidad semanal</mat-card-title>
+          <mat-card-subtitle>Activa los días y ajusta el horario en que puedes jugar</mat-card-subtitle>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="availForm" novalidate>
+
+          <div formArrayName="days" class="days-list">
+            @for (day of daysArray.controls; track $index) {
+              <div class="day-row" [class.day-active]="day.get('active')?.value" [formGroupName]="$index">
+
+                <mat-slide-toggle formControlName="active" color="primary"
+                  (change)="onToggleDay($index)" class="day-toggle">
+                  <span class="day-label">{{ day.get('dayLabel')?.value }}</span>
+                </mat-slide-toggle>
+
+                @if (day.get('active')?.value) {
+                  <div class="time-pickers">
+                    <mat-form-field appearance="outline" class="time-field">
+                      <mat-label>Desde</mat-label>
+                      <input matInput type="time" formControlName="timeFrom" />
+                      <mat-icon matSuffix>schedule</mat-icon>
+                    </mat-form-field>
+                    <span class="time-separator">–</span>
+                    <mat-form-field appearance="outline" class="time-field">
+                      <mat-label>Hasta</mat-label>
+                      <input matInput type="time" formControlName="timeTo" />
+                      <mat-icon matSuffix>schedule</mat-icon>
+                    </mat-form-field>
+                  </div>
+                  @if (dayGroup($index).hasError('invalidRange')) {
+                    <span class="range-error">
+                      <mat-icon>warning</mat-icon> La hora fin debe ser posterior a la de inicio
+                    </span>
+                  }
+                } @else {
+                  <span class="day-inactive-label">No disponible</span>
+                }
+
+              </div>
+            }
+          </div>
+
+          <div class="section-actions">
+            <button mat-flat-button color="primary" type="button" class="save-btn"
+              (click)="saveAvailability()" [disabled]="(saving$ | async) || availForm.invalid">
+              @if (saving$ | async) {
+                <mat-spinner diameter="20" />
+                <span>Guardando…</span>
+              } @else {
+                <ng-container><mat-icon>save</mat-icon> Guardar disponibilidad</ng-container>
+              }
+            </button>
+          </div>
+
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+</div>

@@ -1,0 +1,122 @@
+<div class="sports-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>sports</mat-icon>
+        Mis deportes
+      </mat-card-title>
+      <mat-card-subtitle>Selecciona los deportes que practicas y tu nivel en cada uno</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-divider />
+
+    <mat-card-content>
+
+      <!-- Loading -->
+      @if (sportsLoading) {
+        <div class="loading-state">
+          <mat-spinner diameter="40" />
+          <p>Cargando deportes...</p>
+        </div>
+      }
+
+      <!-- Error carga -->
+      @if (sportsLoadError) {
+        <p class="error-msg">
+          <mat-icon>error</mat-icon>
+          No se pudieron cargar los deportes. Intenta de nuevo.
+        </p>
+      }
+
+      <!-- Lista de deportes -->
+      @if (!sportsLoading && !sportsLoadError) {
+        <section class="section-label">
+          <mat-icon>check_circle</mat-icon>
+          Selecciona tus deportes
+        </section>
+
+        <div class="sports-grid" [formGroup]="selectionForm">
+          <ng-container formArrayName="sports">
+            @for (sport of allSports; track sport.id; let i = $index) {
+              <div
+                class="sport-card"
+                [class.selected]="selectionArray.at(i).value"
+                (click)="selectionArray.at(i).setValue(!selectionArray.at(i).value); onToggleSport()"
+              >
+                <span class="sport-icon">{{ sport.icon ?? '🏅' }}</span>
+                <span class="sport-name">{{ sport.name }}</span>
+                <mat-icon class="check-icon">
+                  {{ selectionArray.at(i).value ? 'check_circle' : 'radio_button_unchecked' }}
+                </mat-icon>
+              </div>
+            }
+          </ng-container>
+        </div>
+
+        <!-- Nivel por deporte -->
+        @if (hasSelection) {
+          <mat-divider class="section-divider" />
+
+          <section class="section-label">
+            <mat-icon>military_tech</mat-icon>
+            Nivel por deporte
+          </section>
+
+          <div class="skills-list" [formGroup]="skillForm">
+            <ng-container formArrayName="skills">
+              @for (skillGroup of skillsArray.controls; track $index) {
+                <div class="skill-row" [formGroupName]="$index">
+                  <div class="skill-sport">
+                    <span class="sport-icon-sm">{{ skillGroup.get('icon')?.value }}</span>
+                    <span class="skill-sport-name">{{ skillGroup.get('sportName')?.value }}</span>
+                  </div>
+                  <mat-form-field appearance="outline" class="skill-select">
+                    <mat-label>Nivel</mat-label>
+                    <mat-select formControlName="level">
+                      @for (lvl of skillLevels; track lvl.value) {
+                        <mat-option [value]="lvl.value">{{ lvl.label }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              }
+            </ng-container>
+          </div>
+        }
+
+        @if (!hasSelection) {
+          <p class="no-selection-hint">
+            <mat-icon>info</mat-icon>
+            Selecciona al menos un deporte para continuar
+          </p>
+        }
+      }
+
+      <!-- Error global -->
+      @if (error$ | async; as err) {
+        <p class="error-msg">
+          <mat-icon>error</mat-icon>
+          {{ err }}
+        </p>
+      }
+    </mat-card-content>
+
+    <mat-divider />
+
+    <mat-card-actions class="form-actions">
+      <button mat-button type="button" (click)="onCancel()">Cancelar</button>
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="!hasSelection || (saving$ | async)"
+        (click)="onSubmit()"
+      >
+        @if (saving$ | async) {
+          <mat-spinner diameter="20" />
+        } @else {
+          <ng-container><mat-icon>save</mat-icon> Guardar deportes</ng-container>
+        }
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

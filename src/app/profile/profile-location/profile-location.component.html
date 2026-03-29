@@ -1,0 +1,99 @@
+<div class="location-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>location_on</mat-icon>
+        Configurar ubicación
+      </mat-card-title>
+      <mat-card-subtitle>Ciudad, radio de búsqueda y coordenadas</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-divider />
+
+    <mat-card-content>
+
+      <!-- Botón detectar -->
+      <div class="geo-section">
+        <button
+          mat-stroked-button
+          type="button"
+          color="primary"
+          [disabled]="geoLoading"
+          (click)="detectLocation()"
+        >
+          @if (geoLoading) {
+            <mat-spinner diameter="18" />
+          } @else {
+            <mat-icon>my_location</mat-icon>
+          }
+          Detectar mi ubicación
+        </button>
+
+        @if (geoError) {
+          <p class="geo-error">
+            <mat-icon>warning</mat-icon>
+            {{ geoError }}
+          </p>
+        }
+
+        @if (form.get('lat')?.value !== null) {
+          <p class="coords-hint">
+            <mat-icon>gps_fixed</mat-icon>
+            {{ form.get('lat')?.value | number:'1.4-4' }}, {{ form.get('lng')?.value | number:'1.4-4' }}
+          </p>
+        }
+      </div>
+
+      <mat-divider />
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="location-form">
+
+        <!-- Ciudad -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Ciudad</mat-label>
+          <input matInput formControlName="city" placeholder="Ej: Santiago" />
+          <mat-icon matSuffix>location_city</mat-icon>
+          @if (form.get('city')?.hasError('required') && form.get('city')?.touched) {
+            <mat-error>La ciudad es obligatoria</mat-error>
+          }
+          @if (form.get('city')?.hasError('minlength') && form.get('city')?.touched) {
+            <mat-error>Mínimo 2 caracteres</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Radio de búsqueda -->
+        <div class="slider-field">
+          <label class="slider-label">
+            <mat-icon>radar</mat-icon>
+            Radio de búsqueda —
+            <strong>{{ form.get('searchRadius')?.value | number }} km</strong>
+          </label>
+          <mat-slider min="1" max="100" step="1" [displayWith]="formatRadius" class="full-width">
+            <input matSliderThumb formControlName="searchRadius" />
+          </mat-slider>
+        </div>
+
+        <!-- Error global -->
+        @if (error$ | async; as err) {
+          <p class="error-msg">
+            <mat-icon>error</mat-icon>
+            {{ err }}
+          </p>
+        }
+
+        <!-- Acciones -->
+        <div class="form-actions">
+          <button mat-button type="button" (click)="onCancel()">Cancelar</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="saving$ | async">
+            @if (saving$ | async) {
+              <mat-spinner diameter="20" />
+            } @else {
+              <ng-container><mat-icon>save</mat-icon> Guardar ubicación</ng-container>
+            }
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

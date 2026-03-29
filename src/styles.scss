@@ -1,0 +1,302 @@
+// =========================================================
+// SportDate — Design System
+// Angular Material M3 Dark Theme + Custom Tokens
+// =========================================================
+
+// 1. Importar Material SCSS API (debe ir primero)
+@use '@angular/material' as mat;
+
+// 2. Material Icons — font local (no depende de CDN)
+@import 'material-icons/iconfont/material-icons.css';
+
+// 2. Definir el tema M3 — dark, con paleta primary más cercana al coral
+$sportdate-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$red-palette,
+    tertiary: mat.$orange-palette,
+  ),
+  typography: (
+    brand-family: 'Poppins, Inter, sans-serif',
+    plain-family: 'Inter, Roboto, system-ui, sans-serif',
+    bold-weight: 700,
+    medium-weight: 600,
+    regular-weight: 400,
+  ),
+  density: (scale: 0),
+));
+
+// 3. Aplicar el tema a todos los componentes Material
+html {
+  @include mat.all-component-themes($sportdate-theme);
+  color-scheme: dark;
+}
+
+// =========================================================
+// 4. Tokens de diseño propios (SportDate Design System)
+// =========================================================
+:root {
+  // Acento coral/salmon — sobreescribe el rojo-Material
+  --sd-coral:        #F26B5B;
+  --sd-coral-light:  #F4837A;
+  --sd-coral-dark:   #E0503F;
+  --sd-coral-glow:   rgba(242, 107, 91, 0.25);
+
+  // Aliases legacy
+  --sd-orange:       #F26B5B;
+  --sd-orange-light: #F4837A;
+  --sd-orange-glow:  rgba(242, 107, 91, 0.25);
+
+  // Extras
+  --sd-teal:         #00ACC1;
+  --sd-green:        #00BFA5;
+
+  // Semánticos
+  --sd-error:        #F44336;
+  --sd-error-bg:     rgba(244, 67, 54, 0.15);
+  --sd-success:      #00BFA5;
+  --sd-warning:      #FF8F00;
+
+  // Superficie — tema oscuro
+  --sd-bg:           #0D0F14;
+  --sd-surface:      #1A1D28;
+  --sd-surface-2:    #252838;
+  --sd-surface-3:    #2E3245;
+
+  // Texto
+  --sd-text:         #FFFFFF;
+  --sd-text-mid:     rgba(255, 255, 255, 0.60);
+  --sd-text-light:   rgba(255, 255, 255, 0.35);
+
+  // Bordes
+  --sd-border:       rgba(255, 255, 255, 0.08);
+  --sd-divider:      rgba(255, 255, 255, 0.05);
+
+  // Sombras
+  --sd-shadow-xs:    0 1px 4px rgba(0, 0, 0, 0.35);
+  --sd-shadow-sm:    0 2px 10px rgba(0, 0, 0, 0.45);
+  --sd-shadow-md:    0 4px 24px rgba(0, 0, 0, 0.55);
+  --sd-shadow-lg:    0 8px 40px rgba(0, 0, 0, 0.65);
+  --sd-shadow-xl:    0 16px 64px rgba(0, 0, 0, 0.75);
+
+  // Radios
+  --sd-radius-xs:    6px;
+  --sd-radius-sm:    10px;
+  --sd-radius-md:    16px;
+  --sd-radius-lg:    24px;
+  --sd-radius-xl:    32px;
+
+  // Gradientes
+  --sd-gradient-brand: linear-gradient(135deg, #F26B5B 0%, #F4837A 100%);
+  --sd-gradient-dark:  linear-gradient(150deg, #060709 0%, #0D0F14 50%, #12151E 100%);
+  --sd-gradient-card:  linear-gradient(135deg, #1A1D28 0%, #0D0F14 100%);
+  --sd-gradient-hero:  linear-gradient(135deg, #F26B5B 0%, #E0503F 60%, #F07060 100%);
+
+  // Aliases de compatibilidad (tokens legacy mapeados al tema oscuro actual)
+  --sd-navy:        var(--sd-text);        // titulares → blanco en tema oscuro
+  --sd-navy-mid:    var(--sd-text-mid);    // íconos secundarios
+  --sd-text-dark:   var(--sd-text);        // alias explícito de texto principal
+  --sd-primary:     var(--sd-coral);       // acento genérico → coral
+
+  // Helpers adicionales
+  --sd-coral-tint:  rgba(242, 107, 91, 0.05);  // fondo muy sutil en cards activas
+  --sd-success-bg:  rgba(0, 191, 165, 0.15);   // banner éxito — apto para tema oscuro
+}
+
+// =========================================================
+// 5. Base reset
+// =========================================================
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+  background-color: var(--sd-bg);
+  color: var(--sd-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-weight: 700;
+  color: var(--sd-text);
+  margin: 0;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--sd-coral);
+  text-decoration: none;
+  transition: color 0.2s;
+  &:hover { color: var(--sd-coral-light); }
+}
+
+// Scrollbar
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--sd-bg); }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  &:hover { background: rgba(255, 255, 255, 0.22); }
+}
+
+// =========================================================
+// 6. Overrides de componentes Material
+//    (el tema M3 ya pone la base oscura; aquí afinamos
+//    colores de marca y ajustes visuales específicos)
+// =========================================================
+
+// --- Cards ---
+.mat-mdc-card {
+  background-color: var(--sd-surface) !important;
+  border: 1px solid var(--sd-border) !important;
+  border-radius: var(--sd-radius-md) !important;
+  box-shadow: var(--sd-shadow-sm) !important;
+  color: var(--sd-text) !important;
+}
+
+// --- Botón primario → gradiente coral ---
+.mat-mdc-raised-button.mat-primary {
+  --mdc-protected-button-container-color: transparent;
+  background: var(--sd-gradient-brand) !important;
+  color: #fff !important;
+  border-radius: var(--sd-radius-sm) !important;
+  box-shadow: 0 4px 16px var(--sd-coral-glow) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  transition: transform 0.15s, box-shadow 0.15s !important;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 6px 24px var(--sd-coral-glow) !important;
+    transform: translateY(-1px);
+  }
+  &:active { transform: translateY(0); }
+}
+
+.mat-mdc-outlined-button {
+  border-radius: var(--sd-radius-sm) !important;
+  font-weight: 500 !important;
+  border-color: var(--sd-border) !important;
+}
+
+.mat-mdc-button, .mat-mdc-icon-button {
+  border-radius: var(--sd-radius-sm) !important;
+}
+
+// --- Form fields ---
+// Fondo oscuro directo en el wrapper (las variables MDC no siempre funcionan en M3)
+.mat-mdc-text-field-wrapper {
+  background-color: var(--sd-surface-2) !important;
+  border-radius: var(--sd-radius-sm) !important;
+}
+
+// Quitar el borde del notched-outline por defecto, mantenerlo en foco/error
+.mdc-notched-outline__leading,
+.mdc-notched-outline__notch,
+.mdc-notched-outline__trailing {
+  border-color: transparent !important;
+}
+
+.mat-mdc-form-field.mat-focused {
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: var(--sd-coral) !important;
+  }
+}
+
+.mat-mdc-form-field.mat-form-field-invalid {
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: var(--sd-error) !important;
+  }
+}
+
+// Label, input, caret, iconos
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-label-text-color:        var(--sd-text-mid);
+  --mdc-outlined-text-field-focus-label-text-color:  var(--sd-coral);
+  --mdc-outlined-text-field-error-label-text-color:  var(--sd-error);
+  --mdc-outlined-text-field-input-text-color:        var(--sd-text);
+  --mdc-outlined-text-field-caret-color:             var(--sd-coral);
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-icon-suffix,
+.mat-mdc-form-field .mat-mdc-form-field-icon-prefix {
+  color: var(--sd-text-light);
+}
+
+
+// --- Chips ---
+.mat-mdc-chip {
+  --mdc-chip-container-shape-radius: 20px;
+  --mdc-chip-label-text-color:       var(--sd-text-mid);
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+}
+
+// --- Stepper ---
+.mat-stepper-horizontal,
+.mat-stepper-vertical {
+  background: transparent !important;
+}
+
+// --- Spinner / Progress bar → coral ---
+.mat-mdc-progress-spinner circle,
+.mat-mdc-progress-spinner svg circle {
+  stroke: var(--sd-coral) !important;
+}
+
+.mat-mdc-progress-bar {
+  --mdc-linear-progress-active-indicator-color: var(--sd-coral);
+  --mdc-linear-progress-track-color:            rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+
+// --- Snackbar ---
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: var(--sd-surface-2);
+  --mdc-snackbar-supporting-text-color: var(--sd-text);
+  border-radius: var(--sd-radius-sm) !important;
+  border: 1px solid var(--sd-border);
+}
+
+// --- Slide toggle (por si se usa) ---
+.mat-mdc-slide-toggle {
+  --mdc-switch-selected-track-color:       var(--sd-coral);
+  --mdc-switch-selected-handle-color:      #fff;
+  --mdc-switch-selected-hover-track-color: var(--sd-coral-light);
+}
+
+// --- Select / Options ---
+.mat-mdc-select-value-text { color: var(--sd-text); }
+.mat-mdc-option.mat-mdc-option-active,
+.mat-mdc-option:hover {
+  background-color: var(--sd-surface-2) !important;
+}
+
+// --- Dialog ---
+.mat-mdc-dialog-container {
+  --mdc-dialog-container-color: var(--sd-surface);
+  --mdc-dialog-subhead-color:   var(--sd-text);
+  --mdc-dialog-supporting-text-color: var(--sd-text-mid);
+  border-radius: var(--sd-radius-lg) !important;
+}
+
+// --- Menu ---
+.mat-mdc-menu-panel {
+  background-color: var(--sd-surface-2) !important;
+  border: 1px solid var(--sd-border) !important;
+  border-radius: var(--sd-radius-md) !important;
+}
+.mat-mdc-menu-item { color: var(--sd-text) !important; }

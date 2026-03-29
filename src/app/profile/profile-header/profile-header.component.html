@@ -1,0 +1,74 @@
+<mat-card class="profile-header">
+  <!-- Settings / logout button -->
+  <div class="settings-corner">
+    <app-user-menu />
+  </div>
+
+  <!-- Cover banner -->
+  <div class="profile-cover">
+    <div class="cover-accent"></div>
+  </div>
+
+  <mat-card-content>
+    <div class="header-body">
+      <div class="header-layout">
+
+        <!-- Avatar -->
+        <div class="avatar-wrapper">
+          @if (profile.avatarUrl) {
+            <img [src]="profile.avatarUrl" [alt]="profile.fullName" class="avatar-img" />
+          } @else {
+            <div class="avatar-placeholder">
+              <span>{{ initials }}</span>
+            </div>
+          }
+        </div>
+
+        <!-- Datos principales -->
+        <div class="header-info">
+          <h1 class="display-name">{{ profile.fullName }}</h1>
+
+          <p class="location">
+            <mat-icon inline>location_on</mat-icon>
+            {{ profile.city }}
+          </p>
+
+          @if (profile.bio) {
+            <p class="bio">{{ profile.bio }}</p>
+          }
+
+          <!-- Deportes con nivel -->
+          <div class="sports-row">
+            @for (sport of profile.sports; track sport.sportId) {
+              <mat-chip
+                class="sport-chip"
+                [matTooltip]="getSkillLabel(sport.skillLevel)"
+                matTooltipPosition="above"
+              >
+                <span matChipAvatar class="sport-emoji-chip">{{ sport.icon }}</span>
+                {{ sport.sportName }}
+              </mat-chip>
+            }
+          </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="header-actions">
+          <button mat-raised-button color="primary" routerLink="edit">
+            <mat-icon>person_edit</mat-icon>
+            Editar perfil
+          </button>
+          <!-- <button mat-stroked-button routerLink="location">
+            <mat-icon>location_on</mat-icon>
+            Ubicación
+          </button> -->
+          <button mat-stroked-button routerLink="preferences">
+            <mat-icon>tune</mat-icon>
+            Preferencias
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

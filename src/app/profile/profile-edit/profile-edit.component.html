@@ -1,0 +1,89 @@
+<div class="edit-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>person_edit</mat-icon>
+        Editar perfil
+      </mat-card-title>
+      <mat-card-subtitle>Nombre, bio, fecha de nacimiento y avatar</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-divider />
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Nombre completo -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombre completo</mat-label>
+          <input matInput formControlName="fullName" placeholder="Tu nombre" />
+          <mat-icon matSuffix>badge</mat-icon>
+          @if (form.get('fullName')?.hasError('required') && form.get('fullName')?.touched) {
+            <mat-error>El nombre es obligatorio</mat-error>
+          }
+          @if (form.get('fullName')?.hasError('minlength') && form.get('fullName')?.touched) {
+            <mat-error>Mínimo 2 caracteres</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Bio -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Bio</mat-label>
+          <textarea matInput formControlName="bio" rows="3" placeholder="Cuéntanos algo sobre ti..."></textarea>
+          <mat-hint align="end">{{ form.get('bio')?.value?.length ?? 0 }} / 300</mat-hint>
+          @if (form.get('bio')?.hasError('maxlength')) {
+            <mat-error>Máximo 300 caracteres</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Fecha de nacimiento -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Fecha de nacimiento</mat-label>
+          <input matInput type="date" formControlName="birthdate" />
+          <mat-icon matSuffix>cake</mat-icon>
+          @if (form.get('birthdate')?.hasError('required') && form.get('birthdate')?.touched) {
+            <mat-error>La fecha de nacimiento es obligatoria</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- URL de avatar -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>URL de avatar</mat-label>
+          <input matInput formControlName="avatarUrl" placeholder="https://…" />
+          <mat-icon matSuffix>photo_camera</mat-icon>
+          <mat-hint>Deja vacío para usar las iniciales</mat-hint>
+        </mat-form-field>
+
+        @if (form.get('avatarUrl')?.value) {
+          <div class="clear-avatar">
+            <button mat-button type="button" color="warn" (click)="clearAvatar()">
+              <mat-icon>delete</mat-icon>
+              Quitar avatar
+            </button>
+          </div>
+        }
+
+        <!-- Error global -->
+        @if (error$ | async; as err) {
+          <p class="error-msg">
+            <mat-icon>error</mat-icon>
+            {{ err }}
+          </p>
+        }
+
+        <!-- Acciones -->
+        <div class="form-actions">
+          <button mat-button type="button" (click)="onCancel()">Cancelar</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="saving$ | async">
+            @if (saving$ | async) {
+              <mat-spinner diameter="20" />
+            } @else {
+              <ng-container><mat-icon>save</mat-icon> Guardar cambios</ng-container>
+            }
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,138 @@
+// =========================================================
+// SportDate — Availability Form
+// =========================================================
+
+.availability-container {
+  max-width: 660px;
+  margin: 32px auto;
+  padding: 0 16px 48px;
+}
+
+mat-card {
+  border-radius: var(--sd-radius-lg) !important;
+  box-shadow: var(--sd-shadow-md) !important;
+  border: 1px solid var(--sd-border) !important;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: var(--sd-gradient-brand);
+  }
+}
+
+mat-card-header {
+  padding-top: 20px !important;
+
+  mat-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    color: var(--sd-navy) !important;
+
+    mat-icon { color: var(--sd-orange); }
+  }
+}
+
+.days-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.day-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--sd-radius-sm);
+  background: var(--sd-bg);
+  border: 1px solid var(--sd-border);
+  transition: background 0.15s;
+
+  &:has(.day-toggle mat-slide-toggle.mat-checked) {
+    background: var(--sd-coral-tint);
+    border-color: var(--sd-coral-glow);
+  }
+}
+
+.day-toggle {
+  min-width: 130px;
+}
+
+.day-label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--sd-text);
+}
+
+.time-pickers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.time-field {
+  width: 130px;
+}
+
+.range-error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--sd-error);
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  mat-icon {
+    font-size: 1rem;
+    height: 1rem;
+    width: 1rem;
+    flex-shrink: 0;
+  }
+}
+
+.error-msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sd-error);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--sd-divider);
+
+  button[mat-raised-button] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 180px;
+    height: 44px;
+    justify-content: center;
+    font-weight: 600 !important;
+    border-radius: var(--sd-radius-sm) !important;
+  }
+
+  button[mat-stroked-button] {
+    height: 44px;
+    border-radius: var(--sd-radius-sm) !important;
+    color: var(--sd-text-mid);
+    border-color: var(--sd-border);
+  }
+}

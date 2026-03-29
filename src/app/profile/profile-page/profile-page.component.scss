@@ -1,0 +1,247 @@
+// =========================================================
+// SportDate — Profile Page
+// =========================================================
+
+.profile-container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+
+.loading-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 0;
+}
+
+.empty-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 0;
+  color: var(--sd-text-light);
+  gap: 16px;
+  text-align: center;
+
+  mat-icon {
+    font-size: 4.5rem;
+    height: 4.5rem;
+    width: 4.5rem;
+    opacity: 0.3;
+  }
+
+  p {
+    font-size: 1rem;
+    color: var(--sd-text-mid);
+    margin: 0;
+  }
+}
+
+// ─── Rank Card ──────────────────────────────────────────────────────────────
+.rank-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: var(--sd-surface);
+  border: 1px solid var(--sd-border);
+  border-radius: 12px;
+  box-shadow: var(--sd-shadow-sm);
+  margin-bottom: 24px;
+
+  mat-icon {
+    font-size: 2.5rem;
+    height: 2.5rem;
+    width: 2.5rem;
+    color: var(--sd-coral);
+  }
+
+  .rank-info {
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--sd-text);
+    }
+
+    .rank-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--sd-coral);
+      margin: 0 0 4px 0;
+    }
+
+    p {
+      margin: 0;
+      color: var(--sd-text-mid);
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// ─── Activity Card ──────────────────────────────────────────────────────────
+.activity-card {
+  background: var(--sd-surface);
+  border: 1px solid var(--sd-border);
+  border-radius: 12px;
+  box-shadow: var(--sd-shadow-sm);
+  padding: 24px;
+  margin-bottom: 24px;
+
+  h3 {
+    margin: 0 0 20px 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--sd-text);
+  }
+
+  .activity-chart {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    height: 120px;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  .activity-bar {
+    flex: 1;
+    background: var(--sd-coral);
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    min-height: 4px;
+    transition: height 0.3s ease;
+
+    .count {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--sd-text);
+    }
+  }
+
+  .activity-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--sd-text-mid);
+    padding: 0 4px;
+  }
+}
+
+// ─── Recent Activity Card ───────────────────────────────────────────────────
+.recent-activity-card {
+  background: var(--sd-surface);
+  border: 1px solid var(--sd-border);
+  border-radius: 12px;
+  box-shadow: var(--sd-shadow-sm);
+  padding: 24px;
+  margin-bottom: 24px;
+
+  h3 {
+    margin: 0 0 20px 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--sd-text);
+  }
+
+  .no-activity {
+    text-align: center;
+    color: var(--sd-text-mid);
+    font-style: italic;
+    margin: 40px 0;
+  }
+
+  .activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .activity-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--sd-border);
+    border-radius: 8px;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-color: var(--sd-primary);
+    }
+
+    mat-icon {
+      color: var(--sd-coral);
+      font-size: 1.5rem;
+      height: 1.5rem;
+      width: 1.5rem;
+    }
+
+    .activity-details {
+      flex: 1;
+
+      h4 {
+        margin: 0 0 4px 0;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--sd-text);
+      }
+
+      p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--sd-text-mid);
+      }
+    }
+  }
+}
+
+// ─── Preferences Card ───────────────────────────────────────────────────────
+.preferences-card {
+  background: var(--sd-surface);
+  border: 1px solid var(--sd-border);
+  border-radius: 12px;
+  box-shadow: var(--sd-shadow-sm);
+  padding: 24px;
+  margin-bottom: 24px;
+
+  h3 {
+    margin: 0 0 20px 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--sd-text);
+  }
+
+  .preferences-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .preference-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--sd-border);
+    border-radius: 8px;
+
+    mat-icon {
+      color: var(--sd-primary);
+      font-size: 1.2rem;
+      height: 1.2rem;
+      width: 1.2rem;
+    }
+
+    span {
+      flex: 1;
+      font-weight: 500;
+      color: var(--sd-text-dark);
+    }
+  }
+}

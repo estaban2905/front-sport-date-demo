@@ -1,0 +1,257 @@
+// =========================================================
+// SportDate — Sports Edit (dark-theme compatible)
+// =========================================================
+
+.sports-container {
+  max-width: 660px;
+  margin: 32px auto;
+  padding: 0 16px 48px;
+}
+
+mat-card {
+  border-radius: var(--sd-radius-lg) !important;
+  box-shadow: var(--sd-shadow-md) !important;
+  border: 1px solid var(--sd-border) !important;
+  overflow: hidden;
+  background: var(--sd-surface) !important;
+
+  &::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: var(--sd-gradient-brand);
+  }
+}
+
+mat-card-header {
+  padding: 20px 20px 0 !important;
+
+  mat-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    color: var(--sd-text) !important;
+
+    mat-icon { color: var(--sd-coral); }
+  }
+
+  mat-card-subtitle {
+    color: var(--sd-text-mid) !important;
+    font-size: 0.875rem !important;
+    margin-top: 4px !important;
+  }
+}
+
+mat-card-content {
+  padding: 20px 20px 16px !important;
+}
+
+// ─── Estado de carga ──────────────────────────────────────────────────────────
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 0;
+  color: var(--sd-text-mid);
+  font-size: 0.9rem;
+}
+
+// ─── Etiquetas de sección ─────────────────────────────────────────────────────
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--sd-text-mid);
+  margin-bottom: 14px;
+
+  mat-icon {
+    font-size: 1rem;
+    height: 1rem;
+    width: 1rem;
+    color: var(--sd-coral);
+  }
+}
+
+.section-divider {
+  margin: 24px 0 !important;
+  border-color: var(--sd-divider) !important;
+}
+
+// ─── Grid de deportes ─────────────────────────────────────────────────────────
+
+.sports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.sport-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 10px 12px;
+  background: var(--sd-surface-2);
+  border: 2px solid var(--sd-border);
+  border-radius: var(--sd-radius-md);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s, box-shadow 0.2s;
+  position: relative;
+  user-select: none;
+
+  &:hover {
+    border-color: rgba(242, 107, 91, 0.45);
+    background: var(--sd-surface-3);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  &.selected {
+    border-color: var(--sd-coral);
+    background: rgba(242, 107, 91, 0.10);
+    box-shadow: 0 0 0 1px var(--sd-coral), 0 4px 20px var(--sd-coral-glow);
+    transform: translateY(-1px);
+
+    .check-icon { color: var(--sd-coral); }
+    .sport-name { color: var(--sd-coral-light); }
+  }
+}
+
+.sport-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.sport-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sd-text);
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.check-icon {
+  font-size: 1rem;
+  height: 1rem;
+  width: 1rem;
+  color: var(--sd-border);
+  transition: color 0.2s;
+}
+
+// ─── Skill rows ───────────────────────────────────────────────────────────────
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  background: var(--sd-surface-2);
+  border: 1px solid var(--sd-border);
+  border-radius: var(--sd-radius-sm);
+  transition: border-color 0.2s;
+
+  &:hover { border-color: rgba(242, 107, 91, 0.3); }
+}
+
+.skill-sport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sport-icon-sm { font-size: 1.5rem; }
+
+.skill-sport-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--sd-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skill-select {
+  width: 160px;
+  flex-shrink: 0;
+}
+
+// ─── Hint / error ─────────────────────────────────────────────────────────────
+
+.no-selection-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sd-text-mid);
+  font-size: 0.875rem;
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--sd-surface-2);
+  border: 1px dashed var(--sd-border);
+  border-radius: var(--sd-radius-sm);
+
+  mat-icon {
+    font-size: 1.1rem;
+    height: 1.1rem;
+    width: 1.1rem;
+    color: var(--sd-coral);
+    flex-shrink: 0;
+  }
+}
+
+.error-msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sd-error);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 8px;
+
+  mat-icon { font-size: 1.1rem; height: 1.1rem; width: 1.1rem; flex-shrink: 0; }
+}
+
+// ─── Actions ──────────────────────────────────────────────────────────────────
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 20px !important;
+  border-top: 1px solid var(--sd-divider) !important;
+
+  button[mat-raised-button] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 160px;
+    height: 44px;
+    justify-content: center;
+    font-weight: 600 !important;
+    border-radius: var(--sd-radius-sm) !important;
+  }
+
+  button[mat-button] {
+    height: 44px;
+    color: var(--sd-text-mid);
+    border-radius: var(--sd-radius-sm) !important;
+  }
+}

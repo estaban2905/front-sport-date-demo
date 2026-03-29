@@ -1,0 +1,33 @@
+<div class="badges-section">
+  <h2 class="section-title">
+    <mat-icon>military_tech</mat-icon>
+    Insignias
+  </h2>
+
+  @if (badges.length === 0) {
+    <mat-card class="empty-state">
+      <mat-card-content>
+        <mat-icon class="empty-icon">emoji_events</mat-icon>
+        <p>Aún no tienes insignias. ¡Juega partidos para conseguirlas!</p>
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <div class="badges-grid">
+      @for (badge of badges; track badge.id) {
+        <mat-card
+          class="badge-card"
+          [matTooltip]="badge.description"
+          matTooltipPosition="above"
+        >
+          <mat-card-content>
+            <div class="badge-icon-wrapper" [style.background]="badge.color + '22'">
+              <mat-icon [style.color]="badge.color">{{ badge.icon }}</mat-icon>
+            </div>
+            <div class="badge-name">{{ badge.name }}</div>
+            <div class="badge-date">{{ badge.earnedAt | date: 'MMM y' }}</div>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  }
+</div>
